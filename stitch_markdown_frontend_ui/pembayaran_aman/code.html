@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeTrade Escrow - Pembayaran</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#003d9b",
+                    "on-secondary-fixed": "#002113",
+                    "on-background": "#191b23",
+                    "tertiary-container": "#a33500",
+                    "on-surface": "#191b23",
+                    "surface-container-highest": "#e1e2ec",
+                    "surface-container-low": "#f3f3fd",
+                    "outline-variant": "#c3c6d6",
+                    "surface-variant": "#e1e2ec",
+                    "surface-tint": "#0c56d0",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "neutral-gray": "#64748B",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "danger-red": "#EF4444",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#ededf8",
+                    "surface": "#faf8ff",
+                    "background-subtle": "#F8FAFC",
+                    "on-primary-container": "#c4d2ff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "primary-container": "#0052cc",
+                    "inverse-primary": "#b2c5ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed": "#380d00",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737685",
+                    "error-container": "#ffdad6",
+                    "warning-orange": "#F59E0B",
+                    "inverse-surface": "#2e3038",
+                    "tertiary-fixed": "#ffdbcf",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "surface-container-high": "#e7e7f2",
+                    "background": "#faf8ff",
+                    "surface-dim": "#d9d9e4",
+                    "on-tertiary-container": "#ffc6b2",
+                    "secondary": "#006c49",
+                    "tertiary": "#7b2600",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "primary-fixed": "#dae2ff",
+                    "on-surface-variant": "#434654",
+                    "on-secondary-container": "#00714d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-gap-lg": "24px",
+                    "container-margin-mobile": "16px",
+                    "stack-gap-sm": "8px",
+                    "stack-gap-md": "16px",
+                    "container-margin-desktop": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "button-text": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-selection {
+            border-color: #003d9b;
+            background-color: #f3f3fd;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background font-body-md min-h-screen pb-24 md:pb-0">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-inverse-primary border-b border-outline-variant dark:border-outline flex justify-between items-center px-gutter w-full sticky top-0 z-50 h-16">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary">SafeTrade Escrow</h1>
+</div>
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User" data-alt="A professional studio portrait of a young businessman used as a profile avatar. The image features soft, high-key lighting against a clean, minimal white background. The aesthetic is modern and corporate, utilizing a color palette of deep blues and professional grays to convey trust and authority in a financial technology context." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDl_c61kMxIzIo8aZSPhrQZzqntVfltKFx_xKEHtWMrbDa9gxLrOY9xuemK5Hcof1XZKnTn3yE6fY9L7gMVdovPf6Y7rU8dLbzzuzgkeGBbPTV5f1ANFEmxBqOageapqiLs9aqWpmXHChM-V9aXWMAPklqiaLjK70ExkpvbkNqRnbjTLdYvUbmFiw_DkpTgF1AnJp-aKzrXPT1xDx9L5hpTD_EAaEJUt7RYQZs51Xy8yZSlxqgsLmxoaBXj6IXq56vhXfPvF-faTvg"/>
+</div>
+</header>
+<main class="max-w-6xl mx-auto px-gutter py-stack-gap-lg">
+<div class="flex flex-col md:flex-row gap-stack-gap-lg">
+<!-- Left Column: Checkout Details -->
+<div class="flex-grow space-y-stack-gap-lg">
+<!-- Section: Shipping Address -->
+<section class="bg-surface-container-lowest border border-outline-variant p-stack-gap-md rounded-xl">
+<div class="flex justify-between items-center mb-stack-gap-sm">
+<h2 class="font-headline-md text-headline-md">Alamat Pengiriman</h2>
+<button class="text-primary font-button-text text-body-sm hover:underline">Ubah</button>
+</div>
+<div class="flex gap-stack-gap-sm items-start">
+<span class="material-symbols-outlined text-neutral-gray mt-1" data-icon="location_on">location_on</span>
+<div>
+<p class="font-bold text-on-surface">Budi Santoso (Utama)</p>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">
+                                Jl. Sudirman No. 123, SCBD, Kebayoran Baru<br/>
+                                Jakarta Selatan, DKI Jakarta 12190<br/>
+                                Indonesia
+                            </p>
+<p class="text-body-sm text-on-surface-variant mt-1">+62 812-3456-7890</p>
+</div>
+</div>
+</section>
+<!-- Section: Payment Methods -->
+<section class="bg-surface-container-lowest border border-outline-variant p-stack-gap-md rounded-xl">
+<h2 class="font-headline-md text-headline-md mb-stack-gap-md">Metode Pembayaran</h2>
+<div class="space-y-stack-gap-sm">
+<!-- Bank Transfer -->
+<div class="cursor-pointer border border-outline-variant p-stack-gap-md rounded-lg flex items-center gap-stack-gap-md active-selection transition-all" id="payment-bank" onclick="selectPayment('bank')">
+<div class="bg-surface-container-high w-12 h-12 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance">account_balance</span>
+</div>
+<div class="flex-grow">
+<p class="font-bold">Bank Transfer (VA)</p>
+<p class="text-body-sm text-on-surface-variant">BCA, Mandiri, BNI, BRI</p>
+</div>
+<span class="material-symbols-outlined text-primary" data-icon="radio_button_checked" id="icon-bank">radio_button_checked</span>
+</div>
+<!-- E-Wallet -->
+<div class="cursor-pointer border border-outline-variant p-stack-gap-md rounded-lg flex items-center gap-stack-gap-md transition-all" id="payment-wallet" onclick="selectPayment('wallet')">
+<div class="bg-surface-container-high w-12 h-12 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="account_balance_wallet">account_balance_wallet</span>
+</div>
+<div class="flex-grow">
+<p class="font-bold">E-Wallet</p>
+<p class="text-body-sm text-on-surface-variant">GoPay, OVO, Dana</p>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="radio_button_unchecked" id="icon-wallet">radio_button_unchecked</span>
+</div>
+</div>
+</section>
+<!-- Section: Order Summary (Items) -->
+<section class="bg-surface-container-lowest border border-outline-variant p-stack-gap-md rounded-xl">
+<h2 class="font-headline-md text-headline-md mb-stack-gap-md">Rincian Pesanan</h2>
+<div class="flex gap-stack-gap-md items-center">
+<div class="w-20 h-20 bg-surface-container-high rounded overflow-hidden flex-shrink-0">
+<img alt="Product" class="w-full h-full object-cover" data-alt="A high-quality studio photograph of premium noise-canceling headphones placed on a minimalist wooden desk. The lighting is soft and cinematic, highlighting the sleek textures of the product. The color palette is composed of professional blacks and metallic silvers against a warm, neutral background, conveying luxury and reliability in a professional marketplace setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCR6bmZcZK5ietv6R56B931vsf6veWuNAxXHvyYeYfGHu7f95y3jyPeirUCci53URarEu3kjA07uvFVqbhRddoQ5jvS0T6ldeoFT6tz9t6gp_PAXTyZqnKFw7yfPQSUt8pKjnv7Adg0VJO5edtdhUJobi_rohSrqbZ8znYWfe0mcXG0yj9SjDB9O9M7e5ZX9Bt-3l14W_7i2jM3_HLjOKoPSXjWCoyczgyzEPPxZgfMDIE0THjg9q9c0gtpCUgNPMu7cCKJierLdlQ"/>
+</div>
+<div class="flex-grow">
+<p class="font-bold text-on-surface">Sony WH-1000XM4 Noise Canceling Headphones</p>
+<p class="text-body-sm text-on-surface-variant">Hitam • 1 Unit</p>
+<p class="font-bold text-primary mt-1">Rp 3.500.000</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Price Summary -->
+<aside class="w-full md:w-80 flex-shrink-0">
+<div class="sticky top-24 bg-surface-container-lowest border border-outline-variant p-stack-gap-md rounded-xl space-y-stack-gap-md">
+<h2 class="font-headline-md text-headline-md">Ringkasan Harga</h2>
+<div class="space-y-stack-gap-sm border-b border-outline-variant pb-stack-gap-md">
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Subtotal</span>
+<span class="text-on-surface">Rp 3.500.000</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Biaya Pengiriman</span>
+<span class="text-on-surface">Rp 25.000</span>
+</div>
+<div class="flex justify-between text-body-md">
+<span class="text-on-surface-variant">Biaya Escrow</span>
+<span class="text-secondary font-bold">FREE</span>
+</div>
+</div>
+<div class="flex justify-between items-center pt-2">
+<span class="font-bold text-headline-md">Total Tagihan</span>
+<span class="font-bold text-headline-md text-primary">Rp 3.525.000</span>
+</div>
+<div class="bg-surface-container border border-primary/20 p-stack-gap-sm rounded-lg flex gap-stack-gap-sm">
+<span class="material-symbols-outlined text-primary text-[20px]" data-icon="verified_user">verified_user</span>
+<p class="text-[12px] leading-tight text-on-surface-variant">
+<strong>Perlindungan SafeTrade:</strong> Dana Anda akan ditahan di rekening penampung (escrow) dan hanya akan diteruskan ke penjual setelah Anda mengonfirmasi pesanan diterima.
+                        </p>
+</div>
+<button class="w-full bg-secondary text-on-secondary font-button-text py-4 rounded-xl shadow-md hover:bg-on-secondary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+                        Bayar Sekarang
+                        <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</aside>
+</div>
+</main>
+<!-- Bottom Nav Bar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-gutter py-2 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+<span class="font-label-caps text-label-caps uppercase">Browse</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container rounded-full px-4 py-1 active:scale-95 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps uppercase">Orders</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low transition-all active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps uppercase">Profile</span>
+</a>
+</nav>
+<script>
+        function selectPayment(method) {
+            const bankCard = document.getElementById('payment-bank');
+            const walletCard = document.getElementById('payment-wallet');
+            const bankIcon = document.getElementById('icon-bank');
+            const walletIcon = document.getElementById('icon-wallet');
+
+            if (method === 'bank') {
+                bankCard.classList.add('active-selection');
+                walletCard.classList.remove('active-selection');
+                bankIcon.innerText = 'radio_button_checked';
+                bankIcon.classList.replace('text-outline', 'text-primary');
+                walletIcon.innerText = 'radio_button_unchecked';
+                walletIcon.classList.replace('text-primary', 'text-outline');
+            } else {
+                walletCard.classList.add('active-selection');
+                bankCard.classList.remove('active-selection');
+                walletIcon.innerText = 'radio_button_checked';
+                walletIcon.classList.replace('text-outline', 'text-primary');
+                bankIcon.innerText = 'radio_button_unchecked';
+                bankIcon.classList.replace('text-primary', 'text-outline');
+            }
+        }
+    </script>
+</body></html>

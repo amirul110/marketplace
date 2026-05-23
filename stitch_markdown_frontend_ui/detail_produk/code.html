@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#003d9b",
+                    "on-secondary-fixed": "#002113",
+                    "on-background": "#191b23",
+                    "tertiary-container": "#a33500",
+                    "on-surface": "#191b23",
+                    "surface-container-highest": "#e1e2ec",
+                    "surface-container-low": "#f3f3fd",
+                    "outline-variant": "#c3c6d6",
+                    "surface-variant": "#e1e2ec",
+                    "surface-tint": "#0c56d0",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "neutral-gray": "#64748B",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "danger-red": "#EF4444",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#ededf8",
+                    "surface": "#faf8ff",
+                    "background-subtle": "#F8FAFC",
+                    "on-primary-container": "#c4d2ff",
+                    "inverse-on-surface": "#f0f0fb",
+                    "primary-container": "#0052cc",
+                    "inverse-primary": "#b2c5ff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary-fixed": "#380d00",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#6cf8bb",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-lowest": "#ffffff",
+                    "outline": "#737685",
+                    "error-container": "#ffdad6",
+                    "warning-orange": "#F59E0B",
+                    "inverse-surface": "#2e3038",
+                    "tertiary-fixed": "#ffdbcf",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "surface-container-high": "#e7e7f2",
+                    "background": "#faf8ff",
+                    "surface-dim": "#d9d9e4",
+                    "on-tertiary-container": "#ffc6b2",
+                    "secondary": "#006c49",
+                    "tertiary": "#7b2600",
+                    "on-error": "#ffffff",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "primary-fixed": "#dae2ff",
+                    "on-surface-variant": "#434654",
+                    "on-secondary-container": "#00714d"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "gutter": "16px",
+                    "stack-gap-lg": "24px",
+                    "container-margin-mobile": "16px",
+                    "stack-gap-sm": "8px",
+                    "stack-gap-md": "16px",
+                    "container-margin-desktop": "24px",
+                    "base": "4px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "button-text": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "button-text": ["16px", {"lineHeight": "16px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #faf8ff; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px); border: 1px solid #E2E8F0; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-on-background">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-gutter w-full sticky top-0 z-50 h-16">
+<div class="flex items-center gap-stack-sm">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary" style="font-size: 24px;">security</span>
+<h1 class="text-headline-md font-headline-md font-bold text-primary dark:text-inverse-primary">SafeTrade Escrow</h1>
+</div>
+<div class="hidden md:flex gap-8">
+<a class="font-label-caps text-label-caps text-primary dark:text-inverse-primary hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Browse</a>
+<a class="font-label-caps text-label-caps text-on-surface-variant dark:text-outline-variant hover:bg-surface-container-high transition-colors px-3 py-2 rounded-lg" href="#">Orders</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-on-surface-variant p-2 rounded-full hover:bg-surface-container-high transition-colors">search</button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border border-outline-variant">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="A professional studio portrait of a modern tech professional with a friendly expression. The lighting is soft and high-key, emphasizing a clean and corporate aesthetic. The background is a minimalist, out-of-focus office environment with neutral tones and soft blue accents, perfectly aligning with a safe and trustworthy financial platform design." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdmTrpiUh_k5Ii5h84jO3vxE-FIYLxBSyftd1djzfX28xQeXZIhUpGIm6n6zzuGbJTRihH33NenKS7QrFFLz-eCqNJ8YvqBHUO14bFaQqmMwty2PQFVQyJOOWoCfCQWvcPxDXs5xN6haaoVVLRiTpkEP6qnEiF4qMp0tbhzjR924RzkPUkZoO3ISFgrFeRhHdE_H3f6PgQNFQaFb55i3FRsKIntkWwwSwXPB3c_scue5J0MaXTunbVmtN8AJ0bd5TfZQ4kgtXil3g"/>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-gutter py-stack-lg pb-32">
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 mb-stack-md text-on-surface-variant font-body-sm text-body-sm">
+<span>Beranda</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>Elektronik</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-primary font-bold">Laptop &amp; Komputer</span>
+</nav>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<!-- Left: Product Media Gallery (Bento-style on Desktop) -->
+<div class="lg:col-span-7 space-y-stack-md">
+<div class="bg-white rounded-xl border border-outline-variant overflow-hidden aspect-video relative group">
+<img class="w-full h-full object-contain p-8" data-alt="A premium MacBook Pro displayed on a clean white surface with soft studio lighting. The laptop is open, showing a vibrant high-resolution screen with professional software active. The aesthetic is clean, corporate, and high-end, utilizing a palette of silver, deep blacks, and subtle blue highlights to convey technological sophistication and absolute clarity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCbM3IJnbNvn_TQMtWmsufI4gqSOPx1PkNSojvc0kjjDk5ysrBhUmWtNnTK2G1jXGyuz0AG2RIy6hCjO4dJpnNzdqZhJMjGzS7VRdeTjjKTZADp4ybJUQIUA2VBtoOffL-U4pIE-zKxz5APCfwz-becER-fThuNMaHj_ebchnOA4nGrZccycgxxatioLjlwjsEZ0VLOxgWb0lL-G2j88_JqkAYYSuq1nnDscSJV-wqENKzkfWHer9k3z4MGVbbzvbUlw8qVJwf8wio"/>
+<div class="absolute top-4 left-4 bg-primary text-white font-label-caps text-label-caps px-3 py-1 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+                        PRODUK ASLI
+                    </div>
+</div>
+<div class="grid grid-cols-4 gap-stack-sm">
+<div class="bg-white border border-primary rounded-lg p-2 aspect-square cursor-pointer">
+<img class="w-full h-full object-cover" data-alt="A close-up detail shot of a premium laptop keyboard and trackpad, showcasing high-quality materials and craftsmanship. The lighting is sharp and focused, highlighting the professional build quality. The image uses a clean, bright, light-mode aesthetic consistent with a trustworthy financial transaction platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnudhGKMrBX81y6e-EVwgb0cVUs-zIH0j73PDZxcp-DWFoaFIXzcnQeHt_gMZt3UGLM0eZNe3GuHPPY0nPNPOcq200oofjtaNu5utIVGKI-RM-IYik3T3tY_1YIlKUza890qRa5-hBUi4OduWgocM7BiWqngyT_6stfQquICsyucmvsGTWIvMQU3vbSH_8DMqDIBzeYDnrYzvK4ChQ1owAudqsaPtc4hkGDjt-4FsInlS5QNm0tJ9KCg4yrldl2OCIc4zM09tAg6Q"/>
+</div>
+<div class="bg-white border border-outline-variant rounded-lg p-2 aspect-square cursor-pointer hover:border-primary transition-colors">
+<img class="w-full h-full object-cover" data-alt="A side profile view of a sleek, thin laptop, emphasizing its modern industrial design. The background is a clean, neutral gray surface with soft shadows. The overall mood is professional and authoritative, using high-contrast lighting to define the sharp edges and premium finish of the device." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXackpqFIVSQwnKjFtpR4N5aBV-r1DUfjtEBekDjsdkFXfYMvDBpz5rNOIPJw9NPpIud0ze1kkrObnuKBirLEO_TCaBYe5cW_UMCW6kns0WaL1J-0xJlQs_15VvOnPF9ywwW-KLSDZt7_v7pAr-c9JZ7MLMmxNmvVo4bzbaqvIxtVSrYKIS3g-2vuvaobtIbS6CEXnpk1x6mOehNAoPgYgCGYyxDzmSJl7mke0jv2iZGV0JLR9AxrAvMPK8c6n8XuNALboGuzHAh4"/>
+</div>
+<div class="bg-white border border-outline-variant rounded-lg p-2 aspect-square cursor-pointer hover:border-primary transition-colors">
+<img class="w-full h-full object-cover" data-alt="The connectivity ports of a high-end laptop shown in extreme detail. The lighting is precise, showcasing the functional clarity of the device. The visual style is modern corporate, focusing on the hardware details that matter to professional buyers, set against a pristine, light-colored background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC358xNyNyfa9mL2ZaweIkU6ss7gcmZvlhi2-GZSdKXL1TreaDX0adIDYlhild3kAhY2-6vWknOLl62w_kCRwusQUNJpLnLOdFRQMYhexwsENG7p5kJPRdPr5g7weSfR_glQJ-KuNT_z3nzx3AbOxo8o0lNSW9gwAnaIsiDrBc0jow644F8B3giAxll3UCbBomydNl0V5u6zCNc--UiInteE3a13eDtknBQ1ahQ1zX1R0ToM0QWt6J1MwQyaeDUgVkbobxjfY_ehZY"/>
+</div>
+<div class="bg-white border border-outline-variant rounded-lg p-2 aspect-square relative flex items-center justify-center cursor-pointer overflow-hidden">
+<img class="w-full h-full object-cover opacity-50 blur-[1px]" data-alt="A professional lifestyle shot of a high-value laptop in a modern minimalist office setting. The environment is bright and airy with natural light coming from a large window. The composition focuses on the device as a tool for high-stakes business, maintaining the professional and transparent brand identity of the platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgXB_mdnw4wCR2PunzsjT1r0xX4v2Z8Tsx1v7w2ZEr8NNwIoww35gnsMDlzYEw1NzLE1v_uB5ZMVSVj4IgkTDEnn2K7RA2Jd2yUdHdCaEXOMbsuQZ7wwMrNjdATfiyg-cUC8EPhtxpxRcp33JHLadWidMdXTH4MGrzkPhXfZJccJcJBIcb5LVX6iIkS-MM8fDjNhBJftxjF3H5br1CQLa0qfu_JDMa0RI-IXrUPlqLg0rGFmVsPxJkr6kWzuojOchbEtwZkVNSFaM"/>
+<span class="absolute text-on-surface font-headline-md text-headline-md">+3</span>
+</div>
+</div>
+</div>
+<!-- Right: Transaction Details -->
+<div class="lg:col-span-5 space-y-stack-md">
+<div class="bg-white rounded-xl border border-outline-variant p-stack-lg shadow-sm">
+<div class="flex justify-between items-start mb-2">
+<span class="text-on-surface-variant font-label-caps text-label-caps">BRAND BARU</span>
+<div class="flex items-center gap-1 text-warning-orange">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold text-body-md">4.9</span>
+<span class="text-on-surface-variant text-body-sm">(124 Review)</span>
+</div>
+</div>
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg text-on-background mb-4">MacBook Pro 14" M3 Pro Chip - 512GB SSD Space Black</h2>
+<div class="bg-surface-container-low rounded-lg p-stack-md mb-6 border border-outline-variant">
+<p class="text-on-surface-variant text-body-sm mb-1">Harga Unit</p>
+<p class="text-primary font-headline-lg text-headline-lg font-bold">Rp 32.999.000</p>
+</div>
+<!-- Escrow Protection Badge -->
+<div class="flex items-center gap-stack-sm bg-secondary-container/30 border border-secondary p-stack-md rounded-lg mb-6">
+<div class="bg-secondary p-2 rounded-full text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<div>
+<p class="font-bold text-on-secondary-container text-body-md">Escrow Protected</p>
+<p class="text-on-secondary-container/80 text-body-sm">Dana Anda aman. Seller baru menerima pembayaran setelah Anda konfirmasi barang diterima.</p>
+</div>
+</div>
+<div class="space-y-4">
+<button class="w-full bg-secondary hover:bg-on-secondary-container transition-all text-white font-button-text text-button-text py-4 rounded-xl active:scale-[0.98] flex items-center justify-center gap-2">
+                            Beli Sekarang
+                            <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="w-full border-2 border-primary text-primary hover:bg-primary-fixed transition-all font-button-text text-button-text py-4 rounded-xl flex items-center justify-center gap-2">
+<span class="material-symbols-outlined">chat</span>
+                            Hubungi Penjual
+                        </button>
+</div>
+</div>
+<!-- Seller Info Card -->
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md flex items-center gap-4">
+<div class="w-14 h-14 rounded-full bg-surface-container-high border border-outline-variant overflow-hidden">
+<img alt="Apple Authorized" class="w-full h-full object-cover" data-alt="A clean, professional logo for an authorized technology merchant. The design is minimalist and high-contrast, featuring a modern emblem on a white background. The aesthetic communicates reliability, official status, and corporate authority, fitting for a high-value item seller on a transparent escrow platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBp5OHbacDvZEtooTgj5J7EABieAURDZjARmVz-UxUP3kkYCZVKX8tvv_jS7JUu73A_5wWLVOFmMRecXw81ZHnpz-NHnLFDCfBr7EekAOnoB3fKnDdtfBPyZoCcQLQxipHAm0sAeeG0rMtkHGniHGLbvqdvuwHIA_ePg2HkQqCrG0CYwmv-ZtuYnBTmXuVEelA_MlWxu-4ipo9yCG9yU5UnYdsjWddLYVOxPfrTthzm7-EVWtwNWly3wOpFgPFoVPLtz5D3Uy7gL7A"/>
+</div>
+<div class="flex-1">
+<h3 class="font-bold text-on-surface text-body-md">iBox Indonesia Official</h3>
+<div class="flex items-center gap-2 text-on-surface-variant text-body-sm">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">location_on</span> Jakarta</span>
+<span class="w-1 h-1 rounded-full bg-outline"></span>
+<span class="text-secondary font-bold">Pro Seller</span>
+</div>
+</div>
+<div class="text-right">
+<p class="text-body-sm text-on-surface-variant">Rating</p>
+<p class="font-bold text-on-surface">98% Positif</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Description & Specs Section -->
+<div class="mt-stack-lg grid grid-cols-1 lg:grid-cols-12 gap-stack-lg">
+<div class="lg:col-span-8 space-y-stack-lg">
+<!-- Tabs for Details -->
+<div class="border-b border-outline-variant flex gap-8">
+<button class="border-b-2 border-primary text-primary font-bold pb-4 px-2">Deskripsi</button>
+<button class="text-on-surface-variant font-medium pb-4 px-2 hover:text-primary transition-colors">Spesifikasi</button>
+<button class="text-on-surface-variant font-medium pb-4 px-2 hover:text-primary transition-colors">Ulasan (124)</button>
+</div>
+<article class="prose max-w-none text-on-surface-variant leading-relaxed">
+<h4 class="font-headline-md text-headline-md text-on-background mb-4">Ringkasan Produk</h4>
+<p class="mb-4">M3 Pro menghadirkan performa ekstrem untuk alur kerja berat. Dengan CPU hingga 12-core dan GPU hingga 18-core, chip ini menangani tugas-tugas kompleks seperti memanipulasi panorama foto raksasa atau mengompilasi jutaan baris kode dengan sangat cepat.</p>
+<ul class="space-y-3 list-none p-0">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span><strong>Layar Liquid Retina XDR:</strong> Kontras luar biasa dan kecerahan puncak hingga 1600 nit.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span><strong>Daya Tahan Baterai:</strong> Hingga 22 jam penggunaan nonstop, efisiensi energi terbaik di kelasnya.</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-secondary mt-1">check_circle</span>
+<span><strong>Audio Studio:</strong> Sistem enam speaker dengan woofer force-cancelling untuk suara yang memenuhi ruangan.</span>
+</li>
+</ul>
+<div class="mt-8 p-stack-md bg-surface-container-low border border-outline-variant rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">local_shipping</span>
+<div>
+<p class="font-bold text-on-surface">Gratis Ongkir Seluruh Indonesia</p>
+<p class="text-body-sm text-on-surface-variant">Estimasi tiba dalam 2-4 hari kerja</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant">info</span>
+</div>
+</article>
+</div>
+<!-- Resolution Timeline / Safety Net -->
+<div class="lg:col-span-4 space-y-stack-md">
+<div class="bg-white rounded-xl border border-outline-variant p-stack-md">
+<h4 class="font-bold text-on-background mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified</span>
+                        Jaminan Keamanan
+                    </h4>
+<div class="space-y-6 relative before:absolute before:left-3 before:top-4 before:bottom-4 before:w-[2px] before:bg-surface-container-highest">
+<div class="relative flex gap-4 pl-8">
+<div class="absolute left-0 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white text-[12px] font-bold z-10">1</div>
+<div>
+<p class="font-bold text-body-md">Pembayaran di Escrow</p>
+<p class="text-body-sm text-on-surface-variant">Dana disimpan sementara oleh sistem kami yang terenkripsi.</p>
+</div>
+</div>
+<div class="relative flex gap-4 pl-8">
+<div class="absolute left-0 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-white text-[12px] font-bold z-10">2</div>
+<div>
+<p class="font-bold text-body-md">Verifikasi &amp; Pengiriman</p>
+<p class="text-body-sm text-on-surface-variant">Seller mengirim barang dengan kurir terpercaya.</p>
+</div>
+</div>
+<div class="relative flex gap-4 pl-8">
+<div class="absolute left-0 w-6 h-6 rounded-full bg-outline flex items-center justify-center text-white text-[12px] font-bold z-10">3</div>
+<div>
+<p class="font-bold text-body-md">Konfirmasi Terima</p>
+<p class="text-body-sm text-on-surface-variant">Anda memiliki waktu 48 jam untuk mengecek kondisi barang sebelum dana dilepas.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Safety Net Indicator -->
+<div class="bg-warning-orange/10 border border-warning-orange/30 p-stack-md rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-warning-orange">timer</span>
+<div>
+<p class="text-on-surface font-bold text-body-sm">Perlindungan 48 Jam</p>
+<p class="text-on-surface-variant text-[12px]">Ajukan komplain jika barang tidak sesuai deskripsi sebelum window otomatis selesai.</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 flex justify-around items-center px-gutter py-2 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline rounded-t-xl shadow-lg">
+<button class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-container text-on-secondary-container dark:text-secondary-container rounded-full px-4 py-1 active:scale-95 transition-transform duration-100">
+<span class="material-symbols-outlined">search</span>
+<span class="font-label-caps text-label-caps uppercase">Browse</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low transition-all active:scale-95 duration-100">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+<span class="font-label-caps text-label-caps uppercase">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline-variant px-4 py-1 hover:bg-surface-container-low transition-all active:scale-95 duration-100">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps uppercase">Profile</span>
+</button>
+</nav>
+<!-- Floating Action Button for Mobile Checkout -->
+<div class="md:hidden fixed bottom-24 right-6 z-50">
+<button class="bg-primary text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+</button>
+</div>
+<script>
+        // Simple micro-interaction for button hover
+        document.querySelectorAll('button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                button.style.transform = 'translateY(-1px)';
+            });
+            button.addEventListener('mouseleave', () => {
+                button.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

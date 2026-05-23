@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dispute Resolution Panel | SafeTrade Escrow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "warning-orange": "#F59E0B",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "surface-variant": "#e1e2ec",
+                    "primary-fixed": "#dae2ff",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "error": "#ba1a1a",
+                    "primary-container": "#0052cc",
+                    "surface-container-high": "#e7e7f2",
+                    "on-background": "#191b23",
+                    "danger-red": "#EF4444",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#a33500",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e1e2ec",
+                    "outline": "#737685",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-primary": "#b2c5ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002113",
+                    "surface-dim": "#d9d9e4",
+                    "background-subtle": "#F8FAFC",
+                    "on-primary-fixed": "#001848",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-tint": "#0c56d0",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcf",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#434654",
+                    "inverse-surface": "#2e3038",
+                    "tertiary": "#7b2600",
+                    "primary": "#003d9b",
+                    "neutral-gray": "#64748B",
+                    "on-primary-container": "#c4d2ff",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#ffc6b2",
+                    "surface-container-low": "#f3f3fd",
+                    "on-surface": "#191b23",
+                    "secondary-fixed-dim": "#4edea3",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "on-tertiary-fixed": "#380d00",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "outline-variant": "#c3c6d6",
+                    "background": "#faf8ff",
+                    "surface-container": "#ededf8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-gap-md": "16px",
+                    "gutter": "16px",
+                    "container-margin-mobile": "16px",
+                    "base": "4px",
+                    "container-margin-desktop": "24px",
+                    "stack-gap-sm": "8px",
+                    "stack-gap-lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "button-text": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "button-text": ["16px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-subtle text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center px-gutter h-16 w-full">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<span class="font-headline-md text-headline-md font-bold text-primary">SafeTrade Escrow</span>
+</div>
+<div class="flex items-center gap-stack-gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-low transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex pt-16 min-h-screen">
+<!-- Side Navigation (Web) -->
+<aside class="hidden md:flex flex-col gap-stack-gap-sm pt-8 h-full w-80 bg-surface border-r border-outline-variant">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-stack-gap-md mb-2">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-headline-md text-body-md font-bold text-primary">Merchant Portal</p>
+<p class="text-body-sm text-on-surface-variant">Verified Seller</p>
+</div>
+</div>
+<div class="px-2 py-1 bg-surface-container-high rounded text-label-caps font-label-caps text-on-surface-variant text-[10px]">
+                    Escrow Level 4
+                </div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</div>
+</a>
+<a class="bg-secondary-container text-on-secondary-container rounded-full mx-2 px-4 py-3 font-bold transition-all duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="balance">balance</span>
+<span class="font-body-md text-body-md">Resolution Center</span>
+</div>
+</a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="assignment_return">assignment_return</span>
+<span class="font-body-md text-body-md">Pending Refunds</span>
+</div>
+</a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="insert_chart">insert_chart</span>
+<span class="font-body-md text-body-md">Financial Reports</span>
+</div>
+</a>
+<a class="text-on-surface-variant mx-2 px-4 py-3 hover:bg-surface-container-high transition-all duration-200" href="#">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</div>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 px-container-margin-mobile md:px-container-margin-desktop py-8 pb-24 overflow-y-auto">
+<!-- Breadcrumbs & Status -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-stack-gap-lg">
+<div>
+<div class="flex items-center gap-2 text-on-surface-variant mb-2">
+<span class="text-label-caps font-label-caps">DISPUTE</span>
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+<span class="text-label-caps font-label-caps">CASE #7721-DF</span>
+</div>
+<h1 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-background">Dispute Resolution Panel</h1>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 bg-amber-50 border border-warning-orange rounded-lg">
+<span class="material-symbols-outlined text-warning-orange" data-icon="error">error</span>
+<div>
+<p class="text-label-caps font-label-caps text-warning-orange leading-none">STATUS</p>
+<p class="font-body-md text-body-md font-bold text-on-surface">Sengketa/Dispute</p>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-stack-gap-md">
+<!-- Left Column: Case Overview & Evidence -->
+<div class="lg:col-span-8 flex flex-col gap-stack-gap-md">
+<!-- Order Summary Card -->
+<section class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-headline-md">Informasi Transaksi</h2>
+<span class="px-3 py-1 bg-surface-container text-on-surface-variant rounded text-label-caps font-label-caps">ID: TRX-882910</span>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">BARANG</p>
+<p class="font-body-md text-body-md font-bold">MacBook Pro M2</p>
+</div>
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">NILAI</p>
+<p class="font-body-md text-body-md font-bold text-primary">Rp 24.500.000</p>
+</div>
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">PEMBELI</p>
+<p class="font-body-md text-body-md font-bold">Budi Santoso</p>
+</div>
+<div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">PENJUAL</p>
+<p class="font-body-md text-body-md font-bold">Tech Gadget Store</p>
+</div>
+</div>
+</section>
+<!-- Buyer Evidence Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="bg-primary/5 p-4 border-b border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="person">person</span>
+<h2 class="font-headline-md text-headline-md text-primary">Argumen Pembeli</h2>
+</div>
+<div class="p-6">
+<div class="bg-background-subtle p-4 rounded-lg mb-6 italic text-on-surface">
+                                "Saya menerima paket dalam kondisi segel sudah terbuka. Saat dinyalakan, layar memiliki garis pixel mati di sisi kanan bawah. Penjual mengklaim barang baru, namun ini tampak seperti barang refurbish."
+                            </div>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+<div class="group relative aspect-square rounded-lg overflow-hidden border border-outline-variant cursor-zoom-in">
+<img alt="Evidence 1" class="w-full h-full object-cover transition-transform group-hover:scale-105" data-alt="A macro close-up photograph of a laptop screen showing a distinct vertical line of dead pixels in a bright environment. The image is crisp and clinical, emphasizing the defect against a clean light-mode office setting. The aesthetic is professional and documented for evidence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAduqfYZIq9pvgUgz_yuA_NUMapBXCl6tzZNt7r1csNil0NGuZbvdpks1vY51mD1GHhFsJevTr3mnjyGDa4S1i9B9mB8B4H6ml0M3gbOpv_HH5RzYrJfNva6F_uvdAJFtJjX0uv5txnWNjpymsZZwS75MSS4XpKqWTPd38PO6CX0OU0t44vdVPeFzVhxSsPqwQ81gfDB8VIwv7ninQEzQ17Xm-Fbm6wc94AKOTEgTu7NI3wMzxE2ynAJqI0nS9sJ7G9OxYhT8w_4jQ"/>
+</div>
+<div class="group relative aspect-square rounded-lg overflow-hidden border border-outline-variant cursor-zoom-in">
+<img alt="Evidence 2" class="w-full h-full object-cover transition-transform group-hover:scale-105" data-alt="An overhead studio shot of an unboxed laptop box with a broken security seal on a white table. High-key lighting highlights the ripped adhesive of the seal, conveying a sense of transparency and investigation. The style is clean, modern, and high-contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVfxTOFE3YyJUtL1T2vzkMmnlGhU-w7d-YJz0iva0qYfXU9H05ymKGCEnYI8uHE4TSq6okvw6kFNKp3bQSUDUrmsI9kFhsDDzKhVq9Cv90FCaBsvMplLf52-O0QPTYpPI2gu0UV16SMgA655KBmbGJCfH1VTLqDr0DOvaAVV2gW09jg7y_rJmvXfC2YkUsTZYnU9MsJL6z75buZRp7PZT5iaF1G8kCI2xRssY0uHdP4tjX3Qi37uGt30vqj0ZhuzTWdm3u2nTil4M"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Seller Rebuttal Card -->
+<section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
+<div class="bg-secondary/5 p-4 border-b border-outline-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" data-icon="store">store</span>
+<h2 class="font-headline-md text-headline-md text-secondary">Sanggahan Penjual</h2>
+</div>
+<div class="p-6">
+<div class="bg-background-subtle p-4 rounded-lg mb-6 italic text-on-surface">
+                                "Kami menyertakan video unboxing internal sebelum pengiriman yang menunjukkan unit dalam keadaan sempurna dan segel utuh. Kami mencurigai kerusakan terjadi selama pengiriman atau kesalahan penanganan oleh pembeli."
+                            </div>
+<div class="flex flex-col gap-3">
+<div class="flex items-center justify-between p-4 bg-surface-container border border-outline-variant rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="video_library">video_library</span>
+<div>
+<p class="font-body-md text-body-md font-bold">Internal_Quality_Check.mp4</p>
+<p class="text-body-sm text-on-surface-variant">15.4 MB • QC Passed</p>
+</div>
+</div>
+<button class="text-primary font-bold hover:underline">View</button>
+</div>
+<div class="flex items-center justify-between p-4 bg-surface-container border border-outline-variant rounded-lg">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="description">description</span>
+<div>
+<p class="font-body-md text-body-md font-bold">Shipping_Receipt.pdf</p>
+<p class="text-body-sm text-on-surface-variant">1.2 MB • Logistics Evidence</p>
+</div>
+</div>
+<button class="text-primary font-bold hover:underline">View</button>
+</div>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Timeline & Final Decision -->
+<div class="lg:col-span-4 flex flex-col gap-stack-gap-md">
+<!-- Decision Actions (Priority) -->
+<section class="bg-surface-container-lowest border-2 border-primary-container p-6 rounded-xl shadow-lg sticky top-20">
+<h2 class="font-headline-md text-headline-md mb-4 text-center">Keputusan Akhir</h2>
+<p class="text-body-sm text-on-surface-variant text-center mb-6">Sebagai Admin, tinjau semua bukti secara objektif. Keputusan bersifat final dan tidak dapat diganggu gugat.</p>
+<div class="flex flex-col gap-3">
+<button class="w-full bg-error text-on-error py-4 rounded-lg font-button-text text-button-text flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="assignment_return">assignment_return</span>
+                                Kembalikan Dana ke Pembeli
+                            </button>
+<button class="w-full bg-secondary text-on-secondary py-4 rounded-lg font-button-text text-button-text flex items-center justify-center gap-2 hover:brightness-110 active:scale-[0.98] transition-all">
+<span class="material-symbols-outlined" data-icon="account_balance_wallet">account_balance_wallet</span>
+                                Teruskan Dana ke Penjual
+                            </button>
+<div class="mt-4 pt-4 border-t border-outline-variant">
+<p class="text-label-caps font-label-caps text-on-surface-variant mb-2">CATATAN RESOLUSI (OPSIONAL)</p>
+<textarea class="w-full bg-surface-container border border-outline-variant rounded p-3 text-body-sm focus:ring-2 focus:ring-primary outline-none" placeholder="Tulis alasan keputusan di sini..." rows="3"></textarea>
+</div>
+</div>
+</section>
+<!-- Timeline Card -->
+<section class="bg-surface-container-lowest border border-outline-variant p-6 rounded-xl">
+<h2 class="font-headline-md text-headline-md mb-6">Timeline Kasus</h2>
+<div class="space-y-6 relative before:absolute before:left-[11px] before:top-2 before:bottom-0 before:w-0.5 before:bg-outline-variant">
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-secondary flex items-center justify-center ring-4 ring-surface">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="check">check</span>
+</div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">12 OCT, 10:20</p>
+<p class="font-body-md text-body-md font-bold">Transaksi Dibuat</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-secondary flex items-center justify-center ring-4 ring-surface">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="local_shipping">local_shipping</span>
+</div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">14 OCT, 15:45</p>
+<p class="font-body-md text-body-md font-bold">Barang Terkirim</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-error flex items-center justify-center ring-4 ring-surface">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="report">report</span>
+</div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">15 OCT, 09:12</p>
+<p class="font-body-md text-body-md font-bold text-error">Komplain Pembeli Diajukan</p>
+</div>
+<div class="relative pl-8">
+<div class="absolute left-0 top-1.5 w-6 h-6 rounded-full bg-warning-orange flex items-center justify-center ring-4 ring-surface">
+<span class="material-symbols-outlined text-[14px] text-white" data-icon="sync">sync</span>
+</div>
+<p class="text-label-caps font-label-caps text-on-surface-variant">16 OCT, 11:30</p>
+<p class="font-body-md text-body-md font-bold">Sanggahan Penjual Diterima</p>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center h-16 w-full px-4 pb-safe">
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-caps text-label-caps">Orders</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-caps text-label-caps">History</span>
+</div>
+<div class="flex flex-col items-center justify-center text-primary font-bold">
+<span class="material-symbols-outlined" data-icon="gavel" style="font-variation-settings: 'FILL' 1;">gavel</span>
+<span class="font-label-caps text-label-caps">Disputes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</div>
+</nav>
+<script>
+        // Simple micro-interactions for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.classList.add('scale-95');
+                setTimeout(() => this.classList.remove('scale-95'), 150);
+            });
+        });
+
+        // Toggle focus state on textarea
+        const textarea = document.querySelector('textarea');
+        if (textarea) {
+            textarea.addEventListener('focus', () => {
+                textarea.parentElement.previousElementSibling.classList.add('text-primary');
+            });
+            textarea.addEventListener('blur', () => {
+                textarea.parentElement.previousElementSibling.classList.remove('text-primary');
+            });
+        }
+    </script>
+</body></html>

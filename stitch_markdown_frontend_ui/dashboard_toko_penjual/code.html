@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SafeTrade Escrow - Merchant Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=JetBrains+Mono:wght@600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-container": "#6cf8bb",
+                    "secondary": "#006c49",
+                    "warning-orange": "#F59E0B",
+                    "surface": "#faf8ff",
+                    "on-tertiary-fixed-variant": "#812800",
+                    "surface-variant": "#e1e2ec",
+                    "primary-fixed": "#dae2ff",
+                    "on-primary-fixed-variant": "#0040a2",
+                    "error": "#ba1a1a",
+                    "primary-container": "#0052cc",
+                    "surface-container-high": "#e7e7f2",
+                    "on-background": "#191b23",
+                    "danger-red": "#EF4444",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-container": "#a33500",
+                    "on-tertiary": "#ffffff",
+                    "surface-bright": "#faf8ff",
+                    "on-error-container": "#93000a",
+                    "surface-container-highest": "#e1e2ec",
+                    "outline": "#737685",
+                    "secondary-fixed": "#6ffbbe",
+                    "inverse-primary": "#b2c5ff",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#002113",
+                    "surface-dim": "#d9d9e4",
+                    "background-subtle": "#F8FAFC",
+                    "on-primary-fixed": "#001848",
+                    "inverse-on-surface": "#f0f0fb",
+                    "surface-tint": "#0c56d0",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#ffdbcf",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#434654",
+                    "inverse-surface": "#2e3038",
+                    "tertiary": "#7b2600",
+                    "primary": "#003d9b",
+                    "neutral-gray": "#64748B",
+                    "on-primary-container": "#c4d2ff",
+                    "on-secondary-container": "#00714d",
+                    "on-tertiary-container": "#ffc6b2",
+                    "surface-container-low": "#f3f3fd",
+                    "on-surface": "#191b23",
+                    "secondary-fixed-dim": "#4edea3",
+                    "tertiary-fixed-dim": "#ffb59b",
+                    "on-tertiary-fixed": "#380d00",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "outline-variant": "#c3c6d6",
+                    "background": "#faf8ff",
+                    "surface-container": "#ededf8"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-gap-md": "16px",
+                    "gutter": "16px",
+                    "container-margin-mobile": "16px",
+                    "base": "4px",
+                    "container-margin-desktop": "24px",
+                    "stack-gap-sm": "8px",
+                    "stack-gap-lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "button-text": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "label-caps": ["JetBrains Mono"],
+                    "headline-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "body-md": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "button-text": ["16px", {"lineHeight": "16px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["30px", {"lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #F8FAFC;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-subtle text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant h-16 flex justify-between items-center px-gutter">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="security">security</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">SafeTrade Escrow</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-low transition-colors p-2 rounded-full active:scale-95 duration-150">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="account_circle">account_circle</span>
+</button>
+</div>
+</header>
+<div class="flex min-h-screen pt-16">
+<!-- NavigationDrawer (Desktop Only) -->
+<aside class="hidden md:flex flex-col gap-stack-gap-sm pt-8 h-[calc(100vh-64px)] w-80 bg-surface border-r border-outline-variant sticky top-16">
+<div class="px-6 pb-6 border-b border-outline-variant mb-4">
+<div class="flex items-center gap-3">
+<img alt="Merchant Portal" class="w-12 h-12 rounded-full object-cover" data-alt="A professional headshot of a confident business executive in a modern corporate setting. The lighting is soft and professional, emphasizing a clean and authoritative look suitable for a high-trust financial merchant portal. The background features a blurred modern office with neutral grey and blue tones to maintain brand consistency." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA11DbK6fTMTRr1tVdslnWX-DnV2esEdSlgyjG3Pi_2kZzpqmX_WJJ6TqED8QeQc3EBMtBnreuNH99XQVrTdsFP61qwQ7y-0ppk-gD_ZLtEiOJgNtegBTQ6q2ZCzHFxyOoUc73WT3n-q6VsXtBtOsAog26m7XSRFHbroKs839TcgYIyY-r6WXci8Kv96Koc-nl2Cd_ARAC5_MQ18WxDDOSjI42sn6U8U3gGtH6D0YHqmqpXJPt1q-X8dmbpDFwvWDIit4hpGJPiXlE"/>
+<div>
+<p class="font-headline-md text-body-md font-bold text-primary">Merchant Portal</p>
+<p class="text-body-sm text-on-surface-variant">Verified Seller</p>
+<p class="text-[10px] font-label-caps text-secondary">Escrow Level 4</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="bg-secondary-container text-on-secondary-container rounded-full mx-2 px-4 py-3 font-bold flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-body-md text-body-md">Dashboard</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 mx-2 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="assignment_return">assignment_return</span>
+<span class="font-body-md text-body-md">Pending Refunds</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 mx-2 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="balance">balance</span>
+<span class="font-body-md text-body-md">Resolution Center</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 mx-2 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="insert_chart">insert_chart</span>
+<span class="font-body-md text-body-md">Financial Reports</span>
+</a>
+<a class="text-on-surface-variant hover:bg-surface-container-high transition-all duration-200 mx-2 px-4 py-3 flex items-center gap-3" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-body-md text-body-md">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 p-gutter md:p-container-desktop pb-24 md:pb-gutter">
+<header class="mb-stack-gap-lg">
+<h2 class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-2">Active Orders</h2>
+<p class="text-body-md text-on-surface-variant">Manage your high-value escrow transactions and pending resolution requests.</p>
+</header>
+<!-- Grid Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-stack-gap-lg">
+<!-- Priority: Refund Request Card (Urgent) -->
+<div class="lg:col-span-2 space-y-stack-gap-md">
+<div class="bg-surface border-2 border-danger-red rounded-xl p-6 relative overflow-hidden ring-4 ring-error-container/30">
+<div class="absolute top-0 right-0 bg-danger-red text-white px-4 py-1 font-label-caps text-[10px] rounded-bl-xl uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]" data-icon="priority_high" data-weight="fill">priority_high</span>
+                            Action Required
+                        </div>
+<div class="flex flex-col md:flex-row gap-6 mb-6">
+<img class="w-32 h-32 object-cover rounded-lg border border-outline-variant" data-alt="A premium minimalist white smartwatch displayed on a clean, light grey surface. The lighting is crisp and modern, reflecting a high-end consumer electronic aesthetic. The scene communicates high value and transparency, fitting for an escrow transaction overview." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2MdE-gtMMd7xLgBOOkKxHcv85Gk9ND0_oC73XfeSZeOYy7UngCktiKMjtTgZTsvZGMJQeApUwIOyHSg17eIXrRh2kIWSSYfw9X_Sq33L_Qf947SQ18mWx5KCuqqPRPztSIzSyiN2oOtPCJ8XTN-afl55OfcIaYp7CjTyKsL_7zNCm6FlAzdOG6EjNHFihrKjuMoNeLGMlJLnsCQtJrK5rUPQYIWICKJkV5nSHzfhcdX2N4Tho9ZrEAFxlK4_uc2HqEvwIiu8PYQI"/>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-headline-md text-headline-md text-on-surface">Order #ST-882194-XC</h3>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full font-label-caps text-[12px]">Refund Requested</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-4">Buyer: <span class="font-bold text-on-surface">Adrian Wijaya</span> • Amount: <span class="font-bold text-on-surface">Rp 12.500.000</span></p>
+<div class="bg-surface-container-low p-4 rounded-lg border border-outline-variant">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-danger-red text-sm" data-icon="warning">warning</span>
+<span class="font-label-caps text-[11px] text-on-surface-variant">Buyer's Dispute Summary</span>
+</div>
+<p class="text-body-md italic text-on-surface">"Barang yang diterima tidak sesuai dengan deskripsi. Terdapat goresan halus di sisi kanan layar dan sensor detak jantung tidak berfungsi secara konsisten. Saya meminta pengembalian dana penuh."</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row gap-3">
+<button class="flex-1 bg-secondary text-white py-4 px-6 rounded-lg font-button-text hover:bg-on-secondary-fixed-variant transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                                Setujui Pengembalian
+                            </button>
+<button class="flex-1 border-2 border-danger-red text-danger-red py-4 px-6 rounded-lg font-button-text hover:bg-error-container transition-all active:scale-[0.98] flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+                                Tolak &amp; Ajukan Banding
+                            </button>
+</div>
+</div>
+<!-- Regular Active Orders -->
+<div class="bg-surface border border-outline-variant rounded-xl p-6 hover:bg-surface-container-lowest transition-all group">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-fixed rounded flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+</div>
+<div>
+<h4 class="font-headline-md text-body-md font-bold">Order #ST-990122-PL</h4>
+<p class="text-body-sm text-on-surface-variant">Rp 4.200.000 • In Transit</p>
+</div>
+</div>
+<div class="flex items-center gap-3 w-full md:w-auto">
+<span class="text-[11px] font-label-caps text-neutral-gray bg-surface-container-high px-3 py-1 rounded">Auto-complete in 2d 4h</span>
+<button class="p-2 text-primary hover:bg-primary-fixed rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface border border-outline-variant rounded-xl p-6 hover:bg-surface-container-lowest transition-all">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-secondary-fixed rounded flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+</div>
+<div>
+<h4 class="font-headline-md text-body-md font-bold">Order #ST-110293-MN</h4>
+<p class="text-body-sm text-on-surface-variant">Rp 850.000 • Funds Released</p>
+</div>
+</div>
+<button class="w-full md:w-auto text-primary border border-primary px-4 py-2 rounded-lg font-button-text hover:bg-primary-fixed transition-colors">
+                                View Details
+                            </button>
+</div>
+</div>
+</div>
+<!-- Resolution Sidebar -->
+<div class="space-y-stack-gap-md">
+<div class="bg-white border border-outline-variant rounded-xl p-6">
+<h3 class="font-headline-md text-body-md font-bold text-on-surface mb-4">Resolution Timeline</h3>
+<div class="relative pl-6 space-y-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-[2px] before:bg-outline-variant">
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-danger-red border-2 border-white"></div>
+<p class="font-label-caps text-[10px] text-danger-red mb-1">Today, 10:45 AM</p>
+<p class="text-body-sm font-bold">Refund Requested by Adrian Wijaya</p>
+<p class="text-body-sm text-on-surface-variant">Reason: Not as described (Screenshots attached)</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-outline-variant border-2 border-white"></div>
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-1">Oct 24, 02:15 PM</p>
+<p class="text-body-sm">Item Delivered to Buyer</p>
+</div>
+<div class="relative">
+<div class="absolute -left-[21px] top-1 w-4 h-4 rounded-full bg-outline-variant border-2 border-white"></div>
+<p class="font-label-caps text-[10px] text-on-surface-variant mb-1">Oct 22, 09:00 AM</p>
+<p class="text-body-sm">Package Shipped via SafeLogistics</p>
+</div>
+</div>
+</div>
+<!-- Security Info -->
+<div class="bg-primary-container/10 border border-primary/20 rounded-xl p-6">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+<h4 class="font-headline-md text-body-md font-bold text-primary">Escrow Protection</h4>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-4">Your funds are held securely. If you reject the refund, our resolution team will review all evidence within 48 hours.</p>
+<a class="text-primary font-button-text text-body-sm underline decoration-2 underline-offset-4" href="#">Learn about appeals</a>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center h-16 px-4 pb-safe">
+<button class="flex flex-col items-center justify-center text-primary font-bold active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+<span class="font-label-caps text-[10px]">Orders</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-caps text-[10px]">History</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform relative">
+<span class="material-symbols-outlined" data-icon="gavel">gavel</span>
+<span class="font-label-caps text-[10px]">Disputes</span>
+<span class="absolute top-0 right-1 w-2 h-2 bg-danger-red rounded-full"></span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-low active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-[10px]">Profile</span>
+</button>
+</nav>
+<script>
+        // Simple Micro-interaction: Button pulse for the urgent action
+        const urgentBtn = document.querySelector('.bg-secondary');
+        if(urgentBtn) {
+            setInterval(() => {
+                urgentBtn.classList.add('shadow-lg', 'shadow-secondary/20');
+                setTimeout(() => {
+                    urgentBtn.classList.remove('shadow-lg', 'shadow-secondary/20');
+                }, 1000);
+            }, 2000);
+        }
+    </script>
+</body></html>
