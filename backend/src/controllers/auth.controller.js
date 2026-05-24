@@ -15,3 +15,13 @@ exports.me = asyncHandler(async (req, res) => {
   const user = await authService.me(req.user.id);
   res.json({ success: true, user });
 });
+
+exports.updateProfile = asyncHandler(async (req, res) => {
+  const user = await authService.updateProfile(req.user.id, req.body);
+  res.json({ success: true, user });
+});
+
+exports.changePassword = asyncHandler(async (req, res) => {
+  const result = await authService.changePassword(req.user.id, req.body);
+  res.json({ success: true, ...result });
+});

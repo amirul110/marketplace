@@ -11,6 +11,8 @@ const ORDER_FIELDS = [
   'b.name as buyer_name',
   's.name as seller_name',
   's.shop_name as seller_shop_name',
+  // Latest refund id for the order, if any
+  db.raw('(SELECT r.id FROM refunds r WHERE r.order_id = o.id ORDER BY r.id DESC LIMIT 1) as refund_id'),
 ];
 
 function baseQuery() {
@@ -23,10 +25,9 @@ function baseQuery() {
 
 async function checkout(buyerId, payload) {
   const { product_id, quantity = 1, payment_method, shipping_address,
-    shipping_recipient, shipping_phone } = payload;
+    shipping_recipient, shipping_phone, save_address_to_profile } = payload;
 
   if (!product_id) throw new HttpError(400, 'Produk wajib dipilih');
-  if (!payment_method) throw new HttpError(400, 'Metode pembayaran wajib dipilih');
 
   const product = await db('products').where({ id: product_id }).first();
   if (!product) throw new HttpError(404, 'Produk tidak ditemukan');
@@ -48,11 +49,19 @@ async function checkout(buyerId, payload) {
     escrow_fee,
     total_amount,
     status: 'pending_payment',
-    payment_method,
+    payment_method: payment_method || null,
     shipping_address: shipping_address || null,
     shipping_recipient: shipping_recipient || null,
     shipping_phone: shipping_phone || null,
   });
+
+  // Optionally persist updated address to buyer's user profile
+  if (save_address_to_profile && shipping_address) {
+    const update = { address: shipping_address };
+    if (shipping_recipient) update.name = shipping_recipient;
+    if (shipping_phone) update.phone = shipping_phone;
+    await db('users').where({ id: buyerId }).update({ ...update, updated_at: db.fn.now() });
+  }
 
   return getOrder(id);
 }

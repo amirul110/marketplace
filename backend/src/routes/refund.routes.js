@@ -14,7 +14,16 @@ router.post(
 
 router.get('/seller', authenticate, requireRole('seller'), ctrl.listForSeller);
 router.get('/:id', authenticate, ctrl.detail);
+
 router.post('/:id/approve', authenticate, requireRole('seller'), ctrl.approveBySeller);
 router.post('/:id/reject', authenticate, requireRole('seller'), ctrl.rejectBySeller);
+
+// Buyer-side return shipping flow
+router.post('/:id/ship-back', authenticate, requireRole('buyer'), ctrl.shipBack);
+router.post('/:id/dispute-verification', authenticate, requireRole('buyer'), ctrl.disputeVerification);
+
+// Seller-side return verification flow
+router.post('/:id/confirm-received', authenticate, requireRole('seller'), ctrl.confirmReceived);
+router.post('/:id/verify', authenticate, requireRole('seller'), ctrl.verifyReturn);
 
 module.exports = router;

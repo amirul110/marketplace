@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Button } from 'primereact/button';
 import { ProgressSpinner } from 'primereact/progressspinner';
-import { RadioButton } from 'primereact/radiobutton';
+import { InputText } from 'primereact/inputtext';
+import { InputTextarea } from 'primereact/inputtextarea';
+import { Checkbox } from 'primereact/checkbox';
 import { Toast } from 'primereact/toast';
-import { useRef } from 'react';
 import TopBar from '../../components/TopBar.jsx';
 import { productService } from '../../services/product.service.js';
 import { orderService } from '../../services/order.service.js';
@@ -15,19 +16,34 @@ export default function Pembayaran() {
   const { productId } = useParams();
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
+  const setUser = useAuthStore((s) => s.setUser);
   const toast = useRef(null);
 
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [payment, setPayment] = useState('bank_transfer');
   const [submitting, setSubmitting] = useState(false);
 
+  const [recipient, setRecipient] = useState('');
+  const [phone, setPhone] = useState('');
+  const [address, setAddress] = useState('');
+  const [saveToProfile, setSaveToProfile] = useState(true);
+  const [editAddress, setEditAddress] = useState(false);
+
   useEffect(() => {
-    productService
-      .get(productId)
+    productService.get(productId)
       .then((res) => setProduct(res.data))
       .finally(() => setLoading(false));
   }, [productId]);
+
+  useEffect(() => {
+    if (user) {
+      setRecipient(user.name || '');
+      setPhone(user.phone || '');
+      setAddress(user.address || '');
+      // First-time users with empty address: open editor
+      if (!user.address) setEditAddress(true);
+    }
+  }, [user]);
 
   if (loading) {
     return (
@@ -53,27 +69,36 @@ export default function Pembayaran() {
   const total = subtotal + shipping;
 
   const submit = async () => {
+    if (!recipient || !phone || !address) {
+      toast.current?.show({
+        severity: 'warn',
+        summary: 'Lengkapi alamat',
+        detail: 'Nama penerima, nomor HP, dan alamat wajib diisi.',
+      });
+      setEditAddress(true);
+      return;
+    }
     setSubmitting(true);
     try {
       const orderRes = await orderService.checkout({
         product_id: product.id,
         quantity: 1,
-        payment_method: payment,
-        shipping_recipient: user?.name,
-        shipping_phone: user?.phone,
-        shipping_address: user?.address || 'Jl. Sudirman No. 123, Jakarta',
+        shipping_recipient: recipient,
+        shipping_phone: phone,
+        shipping_address: address,
+        save_address_to_profile: saveToProfile,
       });
       const orderId = orderRes.data.id;
-      // Simulate immediate payment
-      await orderService.pay(orderId);
-      toast.current?.show({
-        severity: 'success', summary: 'Pembayaran berhasil',
-        detail: 'Dana sudah ditahan di escrow. Menunggu penjual mengirim barang.',
-      });
-      setTimeout(() => navigate(`/buyer/orders/${orderId}`), 800);
+      // Sync user store if address persisted
+      if (saveToProfile && setUser) {
+        setUser({ ...user, name: recipient, phone, address });
+      }
+      // Redirect to payment gateway page (mock Midtrans)
+      navigate(`/buyer/payment/${orderId}`);
     } catch (e) {
       toast.current?.show({
-        severity: 'error', summary: 'Gagal',
+        severity: 'error',
+        summary: 'Gagal',
         detail: e.response?.data?.message || e.message,
       });
     } finally {
@@ -96,74 +121,80 @@ export default function Pembayaran() {
           }}
         >
           <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-            {/* Shipping */}
+            {/* Shipping Address */}
             <section className="card">
               <div
                 style={{
                   display: 'flex', justifyContent: 'space-between',
-                  alignItems: 'center', marginBottom: 8,
+                  alignItems: 'center', marginBottom: 12,
                 }}
               >
                 <h2 style={{ margin: 0 }}>Alamat Pengiriman</h2>
-                <Button label="Ubah" text size="small" />
-              </div>
-              <div style={{ display: 'flex', gap: 12 }}>
-                <i
-                  className="pi pi-map-marker"
-                  style={{ fontSize: 20, color: 'var(--color-neutral-gray)', marginTop: 4 }}
+                <Button
+                  label={editAddress ? 'Selesai' : 'Ubah'}
+                  text
+                  size="small"
+                  icon={editAddress ? 'pi pi-check' : 'pi pi-pencil'}
+                  onClick={() => setEditAddress((v) => !v)}
                 />
-                <div>
-                  <strong>{user?.name} (Utama)</strong>
-                  <div style={{ color: 'var(--color-on-surface-variant)', fontSize: 14 }}>
-                    {user?.address || 'Jl. Sudirman No. 123, SCBD, Jakarta Selatan, DKI Jakarta'}
-                  </div>
-                  <div style={{ color: 'var(--color-on-surface-variant)', fontSize: 14, marginTop: 4 }}>
-                    {user?.phone || '+62 812-3456-7890'}
-                  </div>
-                </div>
               </div>
-            </section>
 
-            {/* Payment Methods */}
-            <section className="card">
-              <h2 style={{ marginTop: 0 }}>Metode Pembayaran</h2>
-              {[
-                { id: 'bank_transfer', label: 'Bank Transfer (VA)',
-                  hint: 'BCA, Mandiri, BNI, BRI', icon: 'pi pi-building-columns' },
-                { id: 'ewallet', label: 'E-Wallet',
-                  hint: 'GoPay, OVO, Dana', icon: 'pi pi-wallet' },
-              ].map((m) => (
-                <div
-                  key={m.id}
-                  onClick={() => setPayment(m.id)}
-                  style={{
-                    display: 'flex', alignItems: 'center', gap: 12,
-                    padding: 16, marginBottom: 8, cursor: 'pointer',
-                    border: '1px solid',
-                    borderColor: payment === m.id ? 'var(--color-primary)' : 'var(--color-outline-variant)',
-                    background: payment === m.id ? 'var(--color-surface-low)' : 'white',
-                    borderRadius: 'var(--radius-md)',
-                  }}
-                >
-                  <div
-                    style={{
-                      width: 48, height: 48,
-                      background: 'var(--color-surface-container-high)',
-                      display: 'flex', alignItems: 'center', justifyContent: 'center',
-                      borderRadius: 'var(--radius-sm)',
-                    }}
-                  >
-                    <i className={m.icon} style={{ color: 'var(--color-primary)', fontSize: 22 }} />
-                  </div>
-                  <div style={{ flex: 1 }}>
-                    <strong>{m.label}</strong>
-                    <div style={{ fontSize: 13, color: 'var(--color-on-surface-variant)' }}>
-                      {m.hint}
+              {!editAddress ? (
+                <div style={{ display: 'flex', gap: 12 }}>
+                  <i
+                    className="pi pi-map-marker"
+                    style={{ fontSize: 20, color: 'var(--color-neutral-gray)', marginTop: 4 }}
+                  />
+                  <div>
+                    <strong>{recipient || '-'} (Utama)</strong>
+                    <div style={{ color: 'var(--color-on-surface-variant)', fontSize: 14 }}>
+                      {address || 'Alamat belum diisi. Klik "Ubah" untuk mengisi.'}
+                    </div>
+                    <div style={{ color: 'var(--color-on-surface-variant)', fontSize: 14, marginTop: 4 }}>
+                      {phone || '-'}
                     </div>
                   </div>
-                  <RadioButton checked={payment === m.id} onChange={() => setPayment(m.id)} />
                 </div>
-              ))}
+              ) : (
+                <div>
+                  <div className="form-row">
+                    <label>Nama Penerima</label>
+                    <InputText
+                      value={recipient}
+                      onChange={(e) => setRecipient(e.target.value)}
+                      placeholder="Nama lengkap penerima"
+                    />
+                  </div>
+                  <div className="form-row">
+                    <label>No. Telepon</label>
+                    <InputText
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+62 812-3456-7890"
+                    />
+                  </div>
+                  <div className="form-row">
+                    <label>Alamat Lengkap</label>
+                    <InputTextarea
+                      rows={3}
+                      value={address}
+                      onChange={(e) => setAddress(e.target.value)}
+                      placeholder="Jl. Contoh No. 1, Kelurahan, Kecamatan, Kota, Provinsi, Kode Pos"
+                      autoResize
+                    />
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    <Checkbox
+                      inputId="save-addr"
+                      checked={saveToProfile}
+                      onChange={(e) => setSaveToProfile(e.checked)}
+                    />
+                    <label htmlFor="save-addr" style={{ fontSize: 14 }}>
+                      Simpan ke profil saya untuk transaksi berikutnya
+                    </label>
+                  </div>
+                </div>
+              )}
             </section>
 
             {/* Order Items */}
@@ -174,15 +205,16 @@ export default function Pembayaran() {
                   src={product.image_url}
                   alt={product.name}
                   style={{
-                    width: 80, height: 80, objectFit: 'cover',
+                    width: 96, height: 96, objectFit: 'cover',
                     borderRadius: 'var(--radius-md)', flexShrink: 0,
                     background: 'var(--color-surface-container)',
                   }}
                 />
                 <div style={{ flex: 1 }}>
-                  <strong>{product.name}</strong>
+                  <span className="product-card-brand" style={{ fontSize: 11 }}>{product.brand}</span>
+                  <strong style={{ display: 'block', marginTop: 2 }}>{product.name}</strong>
                   <div style={{ fontSize: 13, color: 'var(--color-on-surface-variant)' }}>
-                    {product.category} · 1 Unit
+                    1 pasang
                   </div>
                   <div style={{ color: 'var(--color-primary)', fontWeight: 700, marginTop: 4 }}>
                     {formatRupiah(product.price)}
@@ -190,19 +222,27 @@ export default function Pembayaran() {
                 </div>
               </div>
             </section>
+
+            {/* Payment method info */}
+            <section className="card">
+              <h2 style={{ marginTop: 0 }}>Metode Pembayaran</h2>
+              <p style={{ color: 'var(--color-on-surface-variant)', marginBottom: 0, fontSize: 14 }}>
+                Anda dapat memilih metode pembayaran (Bank Transfer / E-Wallet
+                / QRIS) di halaman selanjutnya. Dana akan ditahan oleh
+                payment gateway berlisensi sebagai escrow.
+              </p>
+            </section>
           </div>
 
           {/* Right: Summary */}
           <aside className="card" style={{ position: 'sticky', top: 80 }}>
             <h2 style={{ marginTop: 0 }}>Ringkasan Harga</h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-              <Row label="Subtotal" value={formatRupiah(subtotal)} />
-              <Row label="Biaya Pengiriman" value={formatRupiah(shipping)} />
-              <Row
-                label="Biaya Escrow"
-                value={<span style={{ color: 'var(--color-secondary)', fontWeight: 700 }}>FREE</span>}
-              />
-            </div>
+            <Row label="Subtotal" value={formatRupiah(subtotal)} />
+            <Row label="Biaya Pengiriman" value={formatRupiah(shipping)} />
+            <Row
+              label="Biaya Escrow"
+              value={<span style={{ color: 'var(--color-secondary)', fontWeight: 700 }}>FREE</span>}
+            />
             <hr style={{ border: 'none', borderTop: '1px solid var(--color-outline-variant)', margin: '12px 0' }} />
             <div
               style={{
@@ -224,13 +264,13 @@ export default function Pembayaran() {
             >
               <i className="pi pi-shield" style={{ color: 'var(--color-primary)' }} />
               <div>
-                <strong>Perlindungan SafeTrade:</strong> Dana Anda akan ditahan
-                di rekening penampung (escrow) dan hanya akan diteruskan ke
-                penjual setelah Anda mengonfirmasi pesanan diterima.
+                <strong>Perlindungan SoleSafe:</strong> Dana ditahan oleh
+                Midtrans sampai Anda konfirmasi sepatu diterima. Anda dapat
+                refund kapan saja sebelum confirm.
               </div>
             </div>
             <Button
-              label={submitting ? 'Memproses...' : 'Bayar Sekarang'}
+              label={submitting ? 'Memproses...' : 'Lanjut ke Pembayaran'}
               icon="pi pi-arrow-right"
               iconPos="right"
               severity="success"
@@ -247,7 +287,7 @@ export default function Pembayaran() {
 
 function Row({ label, value }) {
   return (
-    <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0' }}>
       <span style={{ color: 'var(--color-on-surface-variant)' }}>{label}</span>
       <span>{value}</span>
     </div>

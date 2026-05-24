@@ -1,5 +1,5 @@
+// Demo orders for the SoleSafe shoe marketplace.
 exports.seed = async function (knex) {
-  // 03 only adds demo orders (idempotent: only when empty)
   const count = await knex('orders').count('id as c').first();
   if (count && Number(count.c) > 0) return;
 
@@ -12,12 +12,12 @@ exports.seed = async function (knex) {
       order_code: 'ST-9928347102',
       buyer_id: 3,
       seller_id: 4,
-      product_id: 7,
+      product_id: 4, // Onitsuka
       quantity: 1,
-      unit_price: 1499000,
-      shipping_cost: 45000,
-      escrow_fee: 15000,
-      total_amount: 1559000,
+      unit_price: 1599000,
+      shipping_cost: 25000,
+      escrow_fee: 0,
+      total_amount: 1624000,
       status: 'delivered',
       payment_method: 'bank_transfer',
       shipping_address:
@@ -35,12 +35,12 @@ exports.seed = async function (knex) {
       order_code: 'ST-882194-XC',
       buyer_id: 3,
       seller_id: 4,
-      product_id: 6,
+      product_id: 7, // Air Jordan 1 Mid
       quantity: 1,
-      unit_price: 12500000,
-      shipping_cost: 50000,
-      escrow_fee: 25000,
-      total_amount: 12575000,
+      unit_price: 2199000,
+      shipping_cost: 25000,
+      escrow_fee: 0,
+      total_amount: 2224000,
       status: 'refund_requested',
       payment_method: 'ewallet',
       shipping_address:
@@ -57,12 +57,12 @@ exports.seed = async function (knex) {
       order_code: 'ST-990122-PL',
       buyer_id: 3,
       seller_id: 4,
-      product_id: 5,
+      product_id: 5, // Vans Old Skool
       quantity: 1,
-      unit_price: 4200000,
-      shipping_cost: 0,
+      unit_price: 999000,
+      shipping_cost: 25000,
       escrow_fee: 0,
-      total_amount: 4200000,
+      total_amount: 1024000,
       status: 'shipped',
       payment_method: 'bank_transfer',
       paid_at: minus(48),
@@ -72,12 +72,12 @@ exports.seed = async function (knex) {
       order_code: 'ST-110293-MN',
       buyer_id: 3,
       seller_id: 4,
-      product_id: 7,
+      product_id: 6, // Converse Chuck 70
       quantity: 1,
-      unit_price: 850000,
-      shipping_cost: 0,
+      unit_price: 1299000,
+      shipping_cost: 25000,
       escrow_fee: 0,
-      total_amount: 850000,
+      total_amount: 1324000,
       status: 'completed',
       payment_method: 'ewallet',
       paid_at: minus(720),
@@ -95,10 +95,10 @@ exports.seed = async function (knex) {
       buyer_id: order.buyer_id,
       reason: 'not_as_described',
       description:
-        'Barang yang diterima tidak sesuai dengan deskripsi. Terdapat goresan halus di sisi kanan layar dan sensor detak jantung tidak berfungsi secara konsisten.',
+        'Sepatu yang diterima ternyata bukan original. Stitching tidak presisi, foxing tape tidak rata, dan boxnya berbeda dengan yang biasa keluar dari Nike. Saya minta refund full.',
       status: 'disputed',
       seller_response:
-        'Kami menyertakan video unboxing internal sebelum pengiriman. Kami mencurigai kerusakan terjadi selama pengiriman.',
+        'Kami menjamin produk 100% original dengan invoice resmi. Mungkin pembeli kurang familiar dengan varian regional release. Kami tetap menolak refund.',
       responded_at: now,
     });
 
@@ -108,5 +108,27 @@ exports.seed = async function (knex) {
       refund_id: refundId,
       status: 'open',
     });
+  }
+
+  // Seed a sample conversation between buyer and seller
+  const product = await knex('products').where({ id: 4 }).first();
+  if (product) {
+    const [convId] = await knex('conversations').insert({
+      buyer_id: 3,
+      seller_id: 4,
+      product_id: 4,
+      last_message_at: minus(2),
+      last_message_preview: 'Halo kak, ukuran 42 untuk Onitsuka Mexico 66 masih ada?',
+      unread_seller: 1,
+    });
+    await knex('messages').insert([
+      {
+        conversation_id: convId,
+        sender_id: 3,
+        sender_role: 'buyer',
+        body: 'Halo kak, ukuran 42 untuk Onitsuka Mexico 66 masih ada?',
+        created_at: minus(2),
+      },
+    ]);
   }
 };

@@ -22,6 +22,11 @@ const useAuthStore = create((set, get) => ({
     }
   },
 
+  setUser: (user) => {
+    if (user) localStorage.setItem(USER_KEY, JSON.stringify(user));
+    set({ user });
+  },
+
   login: async (email, password) => {
     set({ loading: true, error: null });
     try {
