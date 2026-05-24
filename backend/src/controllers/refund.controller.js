@@ -2,7 +2,6 @@ const asyncHandler = require('../utils/asyncHandler');
 const refundService = require('../service/refund.service');
 
 exports.create = asyncHandler(async (req, res) => {
-  // Accept both JSON and multipart (with files attached). Files become evidences.
   const evidences = (req.files || []).map((f) => ({
     file_url: `/uploads/${f.filename}`,
     file_type: f.mimetype,
@@ -22,15 +21,39 @@ exports.detail = asyncHandler(async (req, res) => {
 });
 
 exports.approveBySeller = asyncHandler(async (req, res) => {
-  const refund = await refundService.approveBySeller(Number(req.params.id), req.user.id);
+  const refund = await refundService.approveBySeller(
+    Number(req.params.id), req.user.id, req.body || {},
+  );
   res.json({ success: true, data: refund });
 });
 
 exports.rejectBySeller = asyncHandler(async (req, res) => {
   const refund = await refundService.rejectBySeller(
-    Number(req.params.id),
-    req.user.id,
-    req.body.seller_response,
+    Number(req.params.id), req.user.id, req.body.seller_response,
+  );
+  res.json({ success: true, data: refund });
+});
+
+exports.shipBack = asyncHandler(async (req, res) => {
+  const refund = await refundService.shipBack(Number(req.params.id), req.user.id, req.body || {});
+  res.json({ success: true, data: refund });
+});
+
+exports.confirmReceived = asyncHandler(async (req, res) => {
+  const refund = await refundService.confirmReceived(Number(req.params.id), req.user.id);
+  res.json({ success: true, data: refund });
+});
+
+exports.verifyReturn = asyncHandler(async (req, res) => {
+  const refund = await refundService.verifyReturn(
+    Number(req.params.id), req.user.id, req.body || {},
+  );
+  res.json({ success: true, data: refund });
+});
+
+exports.disputeVerification = asyncHandler(async (req, res) => {
+  const refund = await refundService.disputeVerification(
+    Number(req.params.id), req.user.id, req.body || {},
   );
   res.json({ success: true, data: refund });
 });

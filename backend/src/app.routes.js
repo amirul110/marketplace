@@ -8,5 +8,8 @@ router.use('/orders', require('./routes/order.routes'));
 router.use('/refunds', require('./routes/refund.routes'));
 router.use('/disputes', require('./routes/dispute.routes'));
 router.use('/uploads', require('./routes/upload.routes'));
+router.use('/conversations', require('./routes/conversation.routes'));
+router.use('/payments', require('./routes/payment.routes'));
+router.use('/reports', require('./routes/report.routes'));
 
 module.exports = router;

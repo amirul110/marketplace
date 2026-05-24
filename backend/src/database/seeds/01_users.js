@@ -14,6 +14,7 @@ exports.seed = async function (knex) {
     {
       id: 1,
       name: 'Admin SafeTrade',
+      username: 'admin',
       email: 'admin@safetrade.id',
       phone: '+628110000001',
       password_hash: hash('admin123'),
@@ -23,6 +24,7 @@ exports.seed = async function (knex) {
     {
       id: 2,
       name: 'iBox Indonesia Official',
+      username: 'ibox_official',
       email: 'seller@safetrade.id',
       phone: '+628110000002',
       password_hash: hash('seller123'),
@@ -34,6 +36,7 @@ exports.seed = async function (knex) {
     {
       id: 3,
       name: 'Budi Santoso',
+      username: 'budi',
       email: 'buyer@safetrade.id',
       phone: '+62812-3456-7890',
       password_hash: hash('buyer123'),
@@ -45,6 +48,7 @@ exports.seed = async function (knex) {
     {
       id: 4,
       name: 'UrbanGear Pro',
+      username: 'urbangear',
       email: 'urbangear@safetrade.id',
       phone: '+628110000004',
       password_hash: hash('seller123'),

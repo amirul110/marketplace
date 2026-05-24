@@ -51,7 +51,7 @@ export default function FormulirRefund() {
     try {
       await refundService.create({
         order_id: order.id,
-        reason: reason.value,
+        reason,
         description,
         files,
       });
@@ -145,6 +145,7 @@ export default function FormulirRefund() {
                 value={reason}
                 options={REFUND_REASONS}
                 optionLabel="label"
+                optionValue="value"
                 placeholder="Pilih alasan pengembalian"
                 onChange={(e) => setReason(e.value)}
                 style={{ width: '100%', height: 48 }}
@@ -252,7 +253,8 @@ export default function FormulirRefund() {
                 style={{ flex: 1, minWidth: 200, height: 48 }}
               />
               <Button
-                label="Cancel"
+                label="Batal"
+                icon="pi pi-times"
                 severity="danger"
                 outlined
                 onClick={() => navigate(-1)}
